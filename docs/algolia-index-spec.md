@@ -6,13 +6,13 @@ Three indices supporting stack-based hierarchical navigation:
 
 | Index | Purpose | Source | Est. Records |
 |-------|---------|--------|--------------|
-| `supplyline_products_browse` | Series (L1) + Parent (L2) | Plytix | ~500 |
-| `supplyline_products_sku` | Child (L3) + Sibling (L4) | Plytix | ~5,000 |
-| `supplyline_docs` | Manuals, datasheets, IOMs | DAM | ~1,000 |
+| `prod_products_browse` | Series (L1) + Parent (L2) | Plytix | ~500 |
+| `prod_products_sku` | Child (L3) + Sibling (L4) | Plytix | ~5,000 |
+| `prod_docs` | Manuals, datasheets, IOMs | DAM | ~1,000 |
 
 ---
 
-## Index: `supplyline_products_browse`
+## Index: `prod_products_browse`
 
 ### Purpose
 Browsable product hierarchy for drill-down navigation. Contains Series and Parent level records.
@@ -65,7 +65,7 @@ Browsable product hierarchy for drill-down navigation. Contains Series and Paren
 
 ---
 
-## Index: `supplyline_products_sku`
+## Index: `prod_products_sku`
 
 ### Purpose
 Transactional SKU records for purchase. Contains Child (L3) and Sibling (L4) level records.
@@ -122,7 +122,7 @@ Transactional SKU records for purchase. Contains Child (L3) and Sibling (L4) lev
 
 ---
 
-## Index: `supplyline_docs`
+## Index: `prod_docs`
 
 ### Purpose
 Documentation (manuals, datasheets, IOMs, SDS) from the Supplyline DAM.
@@ -181,17 +181,17 @@ Documentation (manuals, datasheets, IOMs, SDS) from the Supplyline DAM.
 // Stack depth determines index priority
 if (stackDepth >= 2) {
   // Deep in hierarchy: SKUs more relevant
-  indices = ['supplyline_products_sku', 'supplyline_products_browse'];
+  indices = ['prod_products_sku', 'prod_products_browse'];
 } else {
   // Top level: browse items more relevant
-  indices = ['supplyline_products_browse', 'supplyline_products_sku'];
+  indices = ['prod_products_browse', 'prod_products_sku'];
 }
 ```
 
 ### Docs Scope
 
 ```typescript
-indices = ['supplyline_docs'];
+indices = ['prod_docs'];
 ```
 
 ### MNO Mode

@@ -42,9 +42,9 @@ Uses 3 Algolia indices (shared with web Command Menu):
 
 | Index | Purpose | Est. Records |
 |-------|---------|--------------|
-| `supplyline_products_browse` | Series (L1) + Parent (L2) — drill targets | ~500 |
-| `supplyline_products_sku` | Child (L3) + Sibling (L4) — terminal items | ~5,000 |
-| `supplyline_docs` | Manuals, datasheets, IOMs | ~1,000 |
+| `prod_products_browse` | Series (L1) + Parent (L2) — drill targets | ~500 |
+| `prod_products_sku` | Child (L3) + Sibling (L4) — terminal items | ~5,000 |
+| `prod_docs` | Manuals, datasheets, IOMs | ~1,000 |
 
 ### State Model
 

@@ -66,7 +66,7 @@ function buildFilters(stack: StackItem[]): string {
 ## Related Projects
 
 - `supplyline-search` — Web Command Menu specs (source of this spec)
-- `supplyline-etl` — Plytix → Algolia sync pipeline
+- `shopware` — the Shopware backend; its DumkaAlgoliaSearch exporters write the Algolia indices
 - `supplyline-sync` — DAM asset processing
 
 ## Credentials Required
