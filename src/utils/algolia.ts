@@ -72,6 +72,9 @@ const INDEX_NAMES = {
   docs: "prod_docs",
 } as const;
 
+// The extension reads the production indexes, so its searches stay out of their Algolia Analytics.
+const NO_ANALYTICS = { analytics: false, clickAnalytics: false } as const;
+
 let client: ReturnType<typeof algoliasearch> | null = null;
 
 export function getAlgoliaClient() {
@@ -162,6 +165,7 @@ export async function searchProducts(query: string, stack: StackItem[]): Promise
         searchParams: {
           ...browseSearchParams,
           attributesToRetrieve: ["*"],
+          ...NO_ANALYTICS,
         },
       }),
       client.searchSingleIndex<SkuEntity>({
@@ -169,6 +173,7 @@ export async function searchProducts(query: string, stack: StackItem[]): Promise
         searchParams: {
           ...skuSearchParams,
           attributesToRetrieve: ["*"],
+          ...NO_ANALYTICS,
         },
       }),
     ]);
@@ -212,6 +217,7 @@ export async function searchProducts(query: string, stack: StackItem[]): Promise
         ...browseSearchParams,
         filters: seriesFilters,
         attributesToRetrieve: ["*"],
+        ...NO_ANALYTICS,
       },
     });
     return response.hits.map((hit) => ({
@@ -230,6 +236,7 @@ export async function searchProducts(query: string, stack: StackItem[]): Promise
         ...browseSearchParams,
         filters: parentFilters,
         attributesToRetrieve: ["*"],
+        ...NO_ANALYTICS,
       },
     });
     return response.hits.map((hit) => ({
@@ -241,7 +248,7 @@ export async function searchProducts(query: string, stack: StackItem[]): Promise
   // Parent level → search SKU index
   const response = await client.searchSingleIndex<SkuEntity>({
     indexName: INDEX_NAMES.sku,
-    searchParams: skuSearchParams,
+    searchParams: { ...skuSearchParams, ...NO_ANALYTICS },
   });
   return response.hits.map((hit) => ({
     ...hit,
@@ -276,6 +283,7 @@ export async function fetchBrands(): Promise<BrandItem[]> {
       filters: 'entityType:"series"',
       hitsPerPage: 1000, // Get all series to extract brands
       attributesToRetrieve: ["brand", "brandSlug"],
+      ...NO_ANALYTICS,
     },
   });
 
@@ -334,6 +342,7 @@ export async function searchDocs(query: string): Promise<SearchResult[]> {
     searchParams: {
       query,
       hitsPerPage: 20,
+      ...NO_ANALYTICS,
     },
   });
   return response.hits.map((hit) => ({
@@ -362,7 +371,7 @@ export async function searchSkus(query: string): Promise<SkuEntity[]> {
 
   const response = await client.searchSingleIndex<SkuEntity>({
     indexName: INDEX_NAMES.sku,
-    searchParams,
+    searchParams: { ...searchParams, ...NO_ANALYTICS },
   });
 
   let results = response.hits;
