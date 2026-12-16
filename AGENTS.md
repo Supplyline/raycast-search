@@ -80,9 +80,9 @@ This extension **reads** from 3 Algolia indices. It does not write to them.
 
 | Index | Purpose |
 |-------|---------|
-| `supplyline_products_browse` | Series + Parent (drill targets) |
-| `supplyline_products_sku` | Child + Sibling SKUs (terminal items) |
-| `supplyline_docs` | Manuals, datasheets, IOMs |
+| `prod_products_browse` | Series + Parent (drill targets) |
+| `prod_products_sku` | Child + Sibling SKUs (terminal items) |
+| `prod_docs` | Manuals, datasheets, IOMs |
 
 Indices are populated by the `supplyline-etl` pipeline (separate repo).
 

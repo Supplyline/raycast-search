@@ -69,10 +69,10 @@ npm run lint     # Lint code
 
 ## Architecture
 
-Uses 3 Algolia indices:
-- `supplyline_products_browse` — Series + Parent (drill targets)
-- `supplyline_products_sku` — Child + Sibling SKUs (terminal items)
-- `supplyline_docs` — Manuals, datasheets, IOMs
+Reads 3 production Algolia indices with the search-only key, with Algolia Analytics off (names in `src/utils/algolia.ts`):
+- `prod_products_browse` — Series + Parent (drill targets)
+- `prod_products_sku` — Child + Sibling SKUs (terminal items)
+- `prod_docs` — Manuals, datasheets, IOMs
 
 ## License
 
