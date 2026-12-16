@@ -6,9 +6,9 @@ Three indices supporting stack-based hierarchical navigation:
 
 | Index | Purpose | Source | Est. Records |
 |-------|---------|--------|--------------|
-| `prod_products_browse` | Series (L1) + Parent (L2) | Plytix | ~500 |
-| `prod_products_sku` | Child (L3) + Sibling (L4) | Plytix | ~5,000 |
-| `prod_docs` | Manuals, datasheets, IOMs | DAM | ~1,000 |
+| `prod_products_browse` | Series (L1) + Parent (L2) | Plytix | ~1,900 |
+| `prod_products_sku` | Child (L3) + Sibling (L4) | Plytix | ~43,000 |
+| `prod_docs` | Manuals, datasheets, IOMs | DAM | ~2,300 |
 
 ---
 
