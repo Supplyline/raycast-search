@@ -67,9 +67,9 @@ export function categorizeError(error: unknown): AlgoliaError {
 }
 
 const INDEX_NAMES = {
-  browse: "dev_products_browse",
-  sku: "dev_products_sku",
-  docs: "dev_docs",
+  browse: "prod_products_browse",
+  sku: "prod_products_sku",
+  docs: "prod_docs",
 } as const;
 
 let client: ReturnType<typeof algoliasearch> | null = null;
