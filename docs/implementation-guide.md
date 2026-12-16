@@ -186,9 +186,9 @@ import { getPreferenceValues } from "@raycast/api";
 import { Preferences, StackItem, SearchResult } from "../types";
 
 const INDEX_NAMES = {
-  browse: "supplyline_products_browse",
-  sku: "supplyline_products_sku",
-  docs: "supplyline_docs",
+  browse: "prod_products_browse",
+  sku: "prod_products_sku",
+  docs: "prod_docs",
 } as const;
 
 let client: SearchClient | null = null;

@@ -72,7 +72,7 @@ Only commit when explicitly requested. When committing:
 |-------|------------|
 | Extension | Raycast API, React, TypeScript |
 | Search | Algolia (`algoliasearch` client) |
-| Backend | Algolia indices (managed by supplyline-etl) |
+| Backend | Production Algolia indices (written by the Shopware backend's DumkaAlgoliaSearch exporters) |
 
 ## Algolia Indices (Read-Only)
 
@@ -80,11 +80,11 @@ This extension **reads** from 3 Algolia indices. It does not write to them.
 
 | Index | Purpose |
 |-------|---------|
-| `supplyline_products_browse` | Series + Parent (drill targets) |
-| `supplyline_products_sku` | Child + Sibling SKUs (terminal items) |
-| `supplyline_docs` | Manuals, datasheets, IOMs |
+| `prod_products_browse` | Series + Parent (drill targets) |
+| `prod_products_sku` | Child + Sibling SKUs (terminal items) |
+| `prod_docs` | Manuals, datasheets, IOMs |
 
-Indices are populated by the `supplyline-etl` pipeline (separate repo).
+Indices are written by the `dumka:algolia:*` exporters of the Shopware backend (`Supplyline/shopware`, plugin `DumkaAlgoliaSearch`), on production only.
 
 ## Key Concepts
 
@@ -156,7 +156,7 @@ A task is done when:
 | Repo | Relationship |
 |------|--------------|
 | `supplyline-search` | Source of spec (web Command Menu) |
-| `supplyline-etl` | Populates Algolia indices |
+| `shopware` | Its DumkaAlgoliaSearch exporters write the Algolia indices |
 | `supplyline-sync` | DAM asset processing |
 
 ## Contact

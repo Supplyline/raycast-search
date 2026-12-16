@@ -31,7 +31,7 @@ raycast-search/
 
 ## Architecture Summary
 
-- **3 Algolia indices:** `supplyline_products_browse`, `supplyline_products_sku`, `supplyline_docs`
+- **3 Algolia indices:** `prod_products_browse`, `prod_products_sku`, `prod_docs`
 - **Stack-based navigation:** Push on drill, pop on backspace/⌘+←
 - **MNO detection:** Alphanumeric no-space queries use exact-match mode
 - **Federated search:** Empty stack searches browse + sku indices together
@@ -66,7 +66,7 @@ function buildFilters(stack: StackItem[]): string {
 ## Related Projects
 
 - `supplyline-search` — Web Command Menu specs (source of this spec)
-- `supplyline-etl` — Plytix → Algolia sync pipeline
+- `shopware` — the Shopware backend; its DumkaAlgoliaSearch exporters write the Algolia indices
 - `supplyline-sync` — DAM asset processing
 
 ## Credentials Required
